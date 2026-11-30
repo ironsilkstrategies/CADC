@@ -368,8 +368,36 @@ const NOVEMBER_MENU_DATA: typeof OCTOBER_MENU_DATA = {
   },
 };
 
+const DECEMBER_MENU_DATA: typeof OCTOBER_MENU_DATA = {
+  month: "December", year: 2026,
+  note: "8 oz milk served daily at all congregate sites · Closed Dec 18 (menu meeting), Dec 25 (Christmas Day) and Jan 1 (New Year's Day)",
+  meals: {
+    "2026-12-01": { headline: "Loaded Baked Potato w/ Ham", full: ["Loaded Baked Potato w/ Ham", "Vegetable Soup", "Fruit", "Dinner Roll", "Pecan Pie"] },
+    "2026-12-02": { headline: "Meatballs w/ Spaghetti", full: ["Meatballs w/ Spaghetti", "Corn", "Green Beans", "Garlic Bread", "Jell-O w/ Fruit"] },
+    "2026-12-03": { headline: "Creamy Tacos", full: ["Creamy Tacos", "Chips", "Tossed Salad", "Peaches", "Cookie"] },
+    "2026-12-04": { headline: "Chicken Fried Steak", full: ["Chicken Fried Steak", "Mashed Potatoes w/ Gravy", "Black-Eyed Peas", "Sliced Bread", "Rosy Applesauce"] },
+    "2026-12-07": { headline: "Beef Stew", full: ["Beef Stew", "Pickled Beets", "Crackers", "Pumpkin Cake"] },
+    "2026-12-08": { headline: "Chicken Tenders", full: ["Chicken Tenders", "Mashed Potatoes w/ Gravy", "Broccoli/Cauliflower", "Sliced Bread", "Butterscotch Pan Pie"] },
+    "2026-12-09": { headline: "Breakfast Casserole", full: ["Breakfast Casserole", "Hash Browns", "Tomato Spoon Relish", "Biscuit w/ Gravy", "Orange Jell-O"] },
+    "2026-12-10": { headline: "Beans w/ Ham", full: ["Beans w/ Ham", "Spinach", "Oven Browned Potatoes", "Cornbread", "Apple Crisp"] },
+    "2026-12-11": { headline: "BBQ Ribette", full: ["BBQ Ribette", "Scalloped Potatoes", "Italian Green Beans", "Cornbread", "Peanut Butter Bar"] },
+    "2026-12-14": { headline: "Chicken Salad on Croissant", full: ["Chicken Salad on Croissant", "Broccoli Soup", "Pickled Beets", "Pumpkin Cookie"] },
+    "2026-12-15": { headline: "Roasted Ham", full: ["Roasted Ham", "Sweet Potato", "Brussel Sprouts", "Dinner Roll", "Spiced Apples"] },
+    "2026-12-16": { headline: "Fry Bread Taco Stack", full: ["Fry Bread / Taco Meat Stack", "Fiesta Corn", "Fruit Crisp or Pie"] },
+    "2026-12-17": { headline: "Roast Turkey w/ Gravy", full: ["Roast Turkey w/ Gravy", "Mashed Potatoes", "Peas & Carrots", "Sliced Bread", "Gingerbread"] },
+    "2026-12-21": { headline: "Chili Dog on Bun", full: ["Chili Dog on Bun", "Tots & Cheese", "Baked Beans", "Cookies"] },
+    "2026-12-22": { headline: "Chicken Casserole", full: ["Chicken Casserole", "Green Beans", "Stewed Tomatoes", "Sliced Bread", "Jell-O w/ Fruit"] },
+    "2026-12-23": { headline: "Pulled Pork w/ Gravy", full: ["Pulled Pork w/ Gravy", "Mashed Potatoes", "Carrots", "Sliced Bread", "Cake"] },
+    "2026-12-24": { headline: "Participant's Choice", full: ["Participant's Choice"] },
+    "2026-12-28": { headline: "King Ranch Chicken", full: ["King Ranch Chicken", "Tossed Salad", "Corn Relish", "Taco Chips", "Rocky Road Pudding"] },
+    "2026-12-29": { headline: "Fried Fish", full: ["Fried Fish", "Coleslaw", "Potato Wedges", "Hush Puppies", "Simply Super Cake"] },
+    "2026-12-30": { headline: "Baked Chicken", full: ["Baked Chicken", "Sweet Potato", "Turnip Greens", "Dinner Roll", "Jell-O w/ Fruit"] },
+    "2026-12-31": { headline: "Chef Salad w/ Ham", full: ["Chef Salad w/ Ham", "Diced Peaches", "Crackers", "Cinnamon Roll"] },
+  } as Record<string, { headline: string; full: string[] }>,
+};
+
 // Built-in menu follows the calendar: the newest month that has started.
-const MENU_DATA = [OCTOBER_MENU_DATA, NOVEMBER_MENU_DATA].reduce((cur, m) => {
+const MENU_DATA = [OCTOBER_MENU_DATA, NOVEMBER_MENU_DATA, DECEMBER_MENU_DATA].reduce((cur, m) => {
   const start = new Date(m.year, ["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(m.month), 1);
   return start <= new Date() ? m : cur;
 }, OCTOBER_MENU_DATA);
@@ -435,8 +463,37 @@ const NOVEMBER_MARKET_DATA: typeof OCTOBER_MARKET_DATA = {
   } as Record<string, { time: string; location: string }[]>,
 };
 
+const DECEMBER_MARKET_DATA: typeof OCTOBER_MARKET_DATA = {
+  month: "December", year: 2026,
+  note: "Extended hours throughout December! No market Dec 24–25 (holiday). Open to the public — EBT/SNAP, cash, credit and debit cards accepted. Please help us share this schedule at churches, senior centers, and local businesses.",
+  transportation: "Need a ride to the market? Call or text 580-374-5518",
+  stops: {
+    "2026-12-01": [{ time: "11:30 a.m.–5:30 p.m.", location: "Corn — Main & Oklahoma" }],
+    "2026-12-02": [{ time: "11 a.m.–2 p.m.", location: "Geronimo — 100 Main St. (Senior Citizen Center)" }, { time: "3–6 p.m.", location: "Lawton — Benjamin O. Davis Highrise, 620 SW E Ave." }],
+    "2026-12-03": [{ time: "11 a.m.–6 p.m.", location: "Indiahoma — 900 Showplace Blvd." }],
+    "2026-12-04": [{ time: "11 a.m.–6 p.m.", location: "Duke — 113 2nd St." }],
+    "2026-12-07": [{ time: "9 a.m.–4 p.m.", location: "Temple — 122 S. Commercial Ave." }],
+    "2026-12-08": [{ time: "11:30 a.m.–5:30 p.m.", location: "Sentinel — 210 East Main" }],
+    "2026-12-09": [{ time: "11:30 a.m.–5:30 p.m.", location: "Mt. View — 106 OK-115" }],
+    "2026-12-10": [{ time: "11 a.m.–6 p.m.", location: "Indiahoma — 900 Showplace Blvd." }],
+    "2026-12-11": [{ time: "11 a.m.–6 p.m.", location: "Olustee — 105 W. 4th" }],
+    "2026-12-14": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave." }],
+    "2026-12-15": [{ time: "11:30 a.m.–5:30 p.m.", location: "Corn — Main & Oklahoma" }],
+    "2026-12-16": [{ time: "11 a.m.–6 p.m.", location: "Geronimo — 100 Main St. (Senior Citizen Center)" }],
+    "2026-12-17": [{ time: "11 a.m.–6 p.m.", location: "Indiahoma — 900 Showplace Blvd." }],
+    "2026-12-18": [{ time: "11 a.m.–6 p.m.", location: "Duke — 113 2nd St." }],
+    "2026-12-21": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave." }],
+    "2026-12-22": [{ time: "11:30 a.m.–5:30 p.m.", location: "Sentinel — 210 East Main" }],
+    "2026-12-23": [{ time: "11 a.m.–6 p.m.", location: "Olustee — 105 W. 4th" }],
+    "2026-12-28": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave." }],
+    "2026-12-29": [{ time: "11:30 a.m.–5:30 p.m.", location: "Corn — Main & Oklahoma" }],
+    "2026-12-30": [{ time: "11:30 a.m.–5:30 p.m.", location: "Mt. View — 106 OK-115" }],
+    "2026-12-31": [{ time: "9 a.m.–4 p.m. (New Year's Eve hours)", location: "Indiahoma — 900 Showplace Blvd." }],
+  } as Record<string, { time: string; location: string }[]>,
+};
+
 // Built-in Market schedule follows the calendar: the newest month that has started.
-const MARKET_SCHEDULE_DATA = [OCTOBER_MARKET_DATA, NOVEMBER_MARKET_DATA].reduce((cur, m) => {
+const MARKET_SCHEDULE_DATA = [OCTOBER_MARKET_DATA, NOVEMBER_MARKET_DATA, DECEMBER_MARKET_DATA].reduce((cur, m) => {
   const start = new Date(m.year, ["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(m.month), 1);
   return start <= new Date() ? m : cur;
 }, OCTOBER_MARKET_DATA);
