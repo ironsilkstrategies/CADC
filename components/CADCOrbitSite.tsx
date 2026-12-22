@@ -492,8 +492,37 @@ const DECEMBER_MARKET_DATA: typeof OCTOBER_MARKET_DATA = {
   } as Record<string, { time: string; location: string }[]>,
 };
 
+// January 2027 Community Market — from Scott Fraley's "Community Market Schedule- January 2027" (Dec 16)
+// and the attached "January Community Market.pdf". No market Jan 1 (holiday). Checked stop by stop against the flyer.
+const JANUARY_MARKET_DATA: typeof OCTOBER_MARKET_DATA = {
+  month: "January", year: 2027,
+  note: "Extended hours throughout January! No market Jan 1 (New Year's Day holiday). Open to the public — EBT/SNAP, cash, credit and debit cards accepted. Please help us share this schedule at churches, senior centers, and local businesses.",
+  transportation: "Need a ride to the market? Call or text 580-374-5518",
+  stops: {
+    "2027-01-04": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave. (across from CADC)" }],
+    "2027-01-05": [{ time: "11:30 a.m.–5:30 p.m.", location: "Sentinel — 210 East Main" }],
+    "2027-01-06": [{ time: "11 a.m.–6 p.m.", location: "Geronimo — 100 Main St. (Senior Citizen Center)" }],
+    "2027-01-07": [{ time: "11 a.m.–6 p.m.", location: "Indiahoma — 900 Showplace Blvd. (City Hall parking lot)" }],
+    "2027-01-08": [{ time: "11:30 a.m.–5:30 p.m.", location: "Ft. Cobb — 124 Main" }],
+    "2027-01-11": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave. (across from CADC)" }],
+    "2027-01-12": [{ time: "11:30 a.m.–5:30 p.m.", location: "Corn — Main & Oklahoma" }],
+    "2027-01-13": [{ time: "11 a.m.–6 p.m.", location: "Eldorado — City Hall, 500 OK-6" }],
+    "2027-01-14": [{ time: "11:30 a.m.–5:30 p.m.", location: "Mt. View — 106 OK-115" }],
+    "2027-01-15": [{ time: "11 a.m.–6 p.m.", location: "Duke — 113 2nd St. (Community Hall parking lot)" }],
+    "2027-01-18": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave. (across from CADC)" }],
+    "2027-01-19": [{ time: "11:30 a.m.–5:30 p.m.", location: "Sentinel — 210 East Main" }],
+    "2027-01-20": [{ time: "11 a.m.–6 p.m.", location: "Olustee — 105 W. 4th (City Hall parking lot)" }],
+    "2027-01-21": [{ time: "11 a.m.–6 p.m.", location: "Indiahoma — 900 Showplace Blvd. (City Hall parking lot)" }],
+    "2027-01-22": [{ time: "11:30 a.m.–5:30 p.m.", location: "Ft. Cobb — 124 Main" }],
+    "2027-01-25": [{ time: "11 a.m.–6 p.m.", location: "Temple — 122 S. Commercial Ave. (across from CADC)" }],
+    "2027-01-26": [{ time: "11:30 a.m.–5:30 p.m.", location: "Corn — Main & Oklahoma" }],
+    "2027-01-28": [{ time: "11:30 a.m.–5:30 p.m.", location: "Mt. View — 106 OK-115" }],
+    "2027-01-29": [{ time: "11 a.m.–6 p.m.", location: "Duke — 113 2nd St. (Community Hall parking lot)" }],
+  } as Record<string, { time: string; location: string }[]>,
+};
+
 // Built-in Market schedule follows the calendar: the newest month that has started.
-const MARKET_SCHEDULE_DATA = [OCTOBER_MARKET_DATA, NOVEMBER_MARKET_DATA, DECEMBER_MARKET_DATA].reduce((cur, m) => {
+const MARKET_SCHEDULE_DATA = [OCTOBER_MARKET_DATA, NOVEMBER_MARKET_DATA, DECEMBER_MARKET_DATA, JANUARY_MARKET_DATA].reduce((cur, m) => {
   const start = new Date(m.year, ["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(m.month), 1);
   return start <= new Date() ? m : cur;
 }, OCTOBER_MARKET_DATA);

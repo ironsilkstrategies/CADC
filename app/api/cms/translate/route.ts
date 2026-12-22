@@ -105,7 +105,7 @@ RULES — follow exactly:
 1. Return ONLY valid JSON matching the exact structure you receive. No markdown, no code fences, no explanation.
 2. Translate all string VALUES to natural, plain Spanish. Keep all JSON KEYS in English.
 3. DO NOT translate proper nouns: CADC, Head Start, Early Head Start, Advantage, VITA, ChildPlus, Red River, Red River Transit, Red River Transportation.
-4. DO NOT translate Oklahoma town/city names: Frederick, Hobart, Lawton, Cache, Ryan, Ringling, Temple, Erick, Sayre, Hammon, Grandfield, Burns Flat, Cordell, Sentinel, Corn, Canute, Lone Wolf, Geronimo, Chattanooga, Tipton, Randlett, Fletcher, Sterling, Mt. View.
+4. DO NOT translate Oklahoma town/city names: Frederick, Hobart, Lawton, Cache, Ryan, Ringling, Temple, Erick, Sayre, Hammon, Grandfield, Burns Flat, Cordell, Sentinel, Corn, Canute, Lone Wolf, Geronimo, Chattanooga, Tipton, Randlett, Fletcher, Sterling, Mt. View, Indiahoma, Duke, Olustee, Eldorado, Ft. Cobb.
 5. DO NOT translate phone numbers, email addresses, URLs, or file paths.
 6. DO NOT translate time ranges (e.g. "9:30–11:30") or date strings (e.g. "2026-09-01").
 7. Keep food item translations natural — these are senior meal names, not technical terms.
