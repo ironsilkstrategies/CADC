@@ -396,8 +396,37 @@ const DECEMBER_MENU_DATA: typeof OCTOBER_MENU_DATA = {
   } as Record<string, { headline: string; full: string[] }>,
 };
 
+// January 2027 menu — from CADC "1-January 2027" (Laura Vardell, Dec 23). Checked day by day against the calendar.
+// No meal Jan 1 (New Year's Day; not on the menu). Jan 29 is Cook's Choice.
+const JANUARY_MENU_DATA: typeof OCTOBER_MENU_DATA = {
+  month: "January", year: 2027,
+  note: "8 oz milk served daily at all congregate sites · Closed Jan 1 (New Year's Day) · Jan 29 is Cook's Choice",
+  meals: {
+    "2027-01-04": { headline: "Chicken Tortilla Soup", full: ["Chicken Tortilla Soup", "Tossed Salad", "Applesauce", "Tortilla Chips", "Cookies"] },
+    "2027-01-05": { headline: "Western Sandwich on Bun", full: ["Western Sandwich on Bun", "Hominy Casserole", "Green Beans", "Rocky Road Pudding"] },
+    "2027-01-06": { headline: "Spanish Noodles", full: ["Spanish Noodles", "Green Beans", "Carrots", "Dinner Roll", "Jell-O"] },
+    "2027-01-07": { headline: "Roasted Ham", full: ["Roasted Ham", "Broccoli Casserole", "Stewed Tomatoes", "Dinner Roll", "Apple Crisp"] },
+    "2027-01-08": { headline: "Chicken Fried Steak", full: ["Chicken Fried Steak", "Mashed Potatoes w/ Gravy", "Brussel Sprouts", "Sliced Bread", "Strawberry Cake"] },
+    "2027-01-11": { headline: "Chicken Parmesan", full: ["Chicken Parmesan", "Noodles", "Tossed Salad", "California Mix", "Garlic Bread", "Cake"] },
+    "2027-01-12": { headline: "Beef Stew", full: ["Beef Stew", "Coleslaw", "Crackers", "Cinnamon Roll"] },
+    "2027-01-13": { headline: "Pulled Pork w/ Gravy", full: ["Pulled Pork w/ Gravy", "Mashed Potatoes", "Green Beans", "Sliced Bread", "Spiced Apples"] },
+    "2027-01-14": { headline: "Beans w/ Ham", full: ["Beans w/ Ham", "Greens", "Tomato Spoon Relish", "Cornbread", "Peach Crumble"] },
+    "2027-01-15": { headline: "Meatloaf", full: ["Meatloaf", "Scalloped Potatoes", "Cooked Cabbage", "Dinner Roll", "Jell-O"] },
+    "2027-01-18": { headline: "Cheeseburger on Bun", full: ["Cheeseburger on Bun", "Baked Beans", "Fruit Cup", "Peanut Butter Cookies"] },
+    "2027-01-19": { headline: "Chicken Alfredo on Noodles", full: ["Chicken Alfredo on Noodles", "Carrots", "Broccoli", "Garlic Bread", "Jell-O"] },
+    "2027-01-20": { headline: "Smoked Sausage", full: ["Smoked Sausage", "Mushroom Potatoes", "Italian Green Beans", "Cornbread", "Spice Cake"] },
+    "2027-01-21": { headline: "Fry Bread Taco Meat", full: ["Fry Bread / Taco Meat", "Beans", "Southwest Corn", "Fry Bread", "Lemon Delite"] },
+    "2027-01-22": { headline: "Smothered Pork Chops", full: ["Smothered Pork Chops", "Mashed Potatoes w/ Gravy", "English Peas", "Dinner Roll", "Chocolate Pan Pie"] },
+    "2027-01-25": { headline: "Goulash", full: ["Goulash", "Tossed Salad", "Corn", "Garlic Bread", "Fruit Salad"] },
+    "2027-01-26": { headline: "Sliced Turkey on Hoagie Bun", full: ["Sliced Turkey on Hoagie Bun", "Tomato Soup", "Peaches", "Oatmeal Raisin Cookies"] },
+    "2027-01-27": { headline: "Chicken Pot Pie w/ Crust or Biscuit", full: ["Chicken Pot Pie w/ Crust or Biscuit", "Pickled Beets", "Frosted Brownie"] },
+    "2027-01-28": { headline: "White Beans", full: ["White Beans", "Oven Browned Potatoes", "Greens", "Cornbread", "Cobbler"] },
+    "2027-01-29": { headline: "Cook's Choice", full: ["Cook's Choice"] },
+  } as Record<string, { headline: string; full: string[] }>,
+};
+
 // Built-in menu follows the calendar: the newest month that has started.
-const MENU_DATA = [OCTOBER_MENU_DATA, NOVEMBER_MENU_DATA, DECEMBER_MENU_DATA].reduce((cur, m) => {
+const MENU_DATA = [OCTOBER_MENU_DATA, NOVEMBER_MENU_DATA, DECEMBER_MENU_DATA, JANUARY_MENU_DATA].reduce((cur, m) => {
   const start = new Date(m.year, ["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(m.month), 1);
   return start <= new Date() ? m : cur;
 }, OCTOBER_MENU_DATA);
